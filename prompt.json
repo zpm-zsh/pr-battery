@@ -4,6 +4,7 @@
   "name": "Battery",
   "description": "Battery charge, shown while charging or discharging and hidden when full.",
   "target": "segment",
+  "side": "right",
   "variable": "pr_battery",
   "async": true,
   "requires": {
