@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-battery",
+  "name": "Battery",
+  "description": "Battery charge, shown while charging or discharging and hidden when full.",
+  "target": "segment",
+  "variable": "pr_battery",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors"
+    ],
+    "commands": []
+  },
+  "settings": {
+    "PR_BATTERY_PATH": {
+      "type": "string",
+      "default": "/sys/class/power_supply",
+      "description": "Directory with the BAT* entries of the Linux power supply."
+    },
+    "PR_BATTERY_INTERVAL": {
+      "type": "number",
+      "default": 60,
+      "description": "Seconds between pmset calls on macOS."
+    },
+    "PR_BATTERY_LOW": {
+      "type": "number",
+      "default": 20,
+      "description": "Charge in percent at or below which a discharging battery is shown as low."
+    },
+    "PR_BATTERY_CHARGING_SYMBOL": {
+      "type": "string",
+      "default": "󰂄",
+      "description": "Symbol while charging."
+    },
+    "PR_BATTERY_DISCHARGING_SYMBOL": {
+      "type": "string",
+      "default": "󰁹",
+      "description": "Symbol while discharging."
+    },
+    "PR_BATTERY_LOW_SYMBOL": {
+      "type": "string",
+      "default": "󰂃",
+      "description": "Symbol while discharging at a low charge."
+    }
+  },
+  "variants": [
+    {
+      "id": "charging",
+      "description": "Charging: symbol and percentage in green.",
+      "when": {
+        "battery": "charging"
+      },
+      "sample": [
+        {
+          "text": "{PR_BATTERY_CHARGING_SYMBOL} ",
+          "style": [
+            "green",
+            "bold"
+          ]
+        },
+        {
+          "text": "80%",
+          "style": [
+            "green",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "low",
+      "description": "Discharging at or below PR_BATTERY_LOW: red.",
+      "when": {
+        "battery": "low"
+      },
+      "sample": [
+        {
+          "text": "{PR_BATTERY_LOW_SYMBOL} ",
+          "style": [
+            "red",
+            "bold"
+          ]
+        },
+        {
+          "text": "12%",
+          "style": [
+            "red",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discharging",
+      "description": "Discharging: symbol and percentage in yellow.",
+      "when": {
+        "battery": "discharging"
+      },
+      "sample": [
+        {
+          "text": "{PR_BATTERY_DISCHARGING_SYMBOL} ",
+          "style": [
+            "yellow",
+            "bold"
+          ]
+        },
+        {
+          "text": "55%",
+          "style": [
+            "yellow",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "Battery full, on AC, or no battery.",
+      "sample": []
+    }
+  ]
+}
